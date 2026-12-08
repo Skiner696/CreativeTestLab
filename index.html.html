@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><title>Creative Test Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Unbounded:wght@600;800&display=swap">
+<style>
+:root{--bg:#09060f;--sf:#130e20;--in:#0d0916;--ink:#f2edfb;--mut:#9b91b5;--ln:#2b2245;--ac:#b388ff;--acs:#26164a;--btn:#7c3aed;--ok:#4ade80;--oks:#0f2e1d;--los:#ff7a90;--los-s:#3a1520;--dr:#f5c451;--drs:#38300f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#f5f2fb;--sf:#fff;--in:#faf8fe;--ink:#160f26;--mut:#675f80;--ln:#dcd3ee;--ac:#6d28d9;--acs:#ede4fd;--btn:#6d28d9;--ok:#15803d;--oks:#dcf5e5;--los:#b4233d;--los-s:#fbe3e8;--dr:#8a6400;--drs:#f9efcd}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Instrument Sans',system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 60px}
+h2{font:600 17px/1.3 'Unbounded','Instrument Sans',sans-serif;letter-spacing:-.01em;margin:24px 0 8px}h3{font-size:15px;margin:0 0 6px}
+.sub{color:var(--mut);margin:2px 0 16px}
+.hero{position:relative;overflow:hidden;border-radius:16px;padding:28px;margin-bottom:16px;background:radial-gradient(120% 150% at 88% 0%,#43208a 0%,#1b0e36 48%,#09060f 100%);border:1px solid #33265a;color:#f2edfb}
+.hero .pitch{position:absolute;inset:0;width:100%;height:100%}
+.hero .art{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:min(44%,400px);height:auto}
+.hero .in{position:relative;max-width:56%}
+.brand{display:flex;align-items:center;gap:10px;color:#d9c6ff;font:600 12px/1 'Instrument Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+.brand i{width:26px;height:2px;background:#b388ff;display:block}
+.hero h1{font:800 clamp(24px,4.4vw,38px)/1.05 'Unbounded','Instrument Sans',sans-serif;letter-spacing:-.03em;margin:0}
+.hero h1 span{color:#b388ff}
+.tag{margin:10px 0 16px;color:#d4c5f2;font-size:15px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{background:rgba(179,136,255,.14);border:1px solid rgba(179,136,255,.34);color:#e8dcff;padding:3px 11px;border-radius:99px;font-size:12.5px}
+.theme{position:absolute;top:12px;right:12px;z-index:2;font:inherit;font-size:12px;font-weight:600;color:#e8dcff;background:rgba(9,6,15,.55);border:1px solid rgba(179,136,255,.4);border-radius:99px;padding:4px 12px;cursor:pointer}
+@media(max-width:700px){.hero .in{max-width:100%}.hero .art{opacity:.22;width:80%}}
+nav{display:flex;gap:4px;margin-bottom:18px;overflow-x:auto;padding:4px;background:var(--sf);border:1px solid var(--ln);border-radius:12px}
+nav button{display:flex;align-items:center;gap:7px;background:none;border:0;border-radius:9px;padding:9px 14px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer;white-space:nowrap}
+nav button:hover{color:var(--ink)}
+nav button.on{background:var(--acs);color:var(--ac)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>label{flex:1 1 130px;display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--in);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;width:100%}
+textarea{min-height:70px;font-size:13px}
+button.b{font:inherit;font-weight:600;background:var(--btn);color:#fff;border:1px solid transparent;border-radius:8px;padding:8px 14px;cursor:pointer}
+button.b:hover{filter:brightness(1.12)}
+button.b:disabled{opacity:.5;cursor:default}
+button.g{background:none;color:var(--ac);border:1px solid var(--ln)}
+button.g:hover{border-color:var(--ac)}
+button.x{background:none;border:0;color:var(--los);cursor:pointer;font:inherit;font-size:13px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--oks);color:var(--ok);white-space:nowrap}
+.chip.l{background:var(--los-s);color:var(--los)}.chip.d{background:var(--drs);color:var(--dr)}.chip.n{background:var(--in);color:var(--mut);border:1px solid var(--ln)}
+.list .item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 14px;cursor:pointer}
+.list .item:hover{border-color:var(--ac)}
+.mut{color:var(--mut);font-size:13px}
+.ov{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px;border-bottom:1px solid var(--ln);white-space:nowrap}
+th:first-child,td:first-child,th.t,td.t{text-align:left}
+th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+tr[onclick]:hover td{background:var(--acs)}
+.verdict{border-left:5px solid var(--ok);padding-left:14px}
+.verdict.run{border-color:var(--dr)}.verdict.no{border-color:var(--mut)}
+.verdict .big{font:600 18px/1.3 'Unbounded','Instrument Sans',sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.stat b{display:block;font-size:21px}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+details summary{cursor:pointer;font-weight:600;color:var(--ac)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.seg button.b{padding:6px 12px}.seg button.on{background:var(--acs);color:var(--ac);border-color:var(--ac)}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script></head><body><div class="wrap" id="app"></div>
+<script>
+const REG=['Spain','Portugal','Canada','Germany','Greece'];
+const PRESETS={
+headline:{name:'Headline text',variable:'Headline',a:'Headline A',b:'Headline B'},
+cta:{name:'CTA vs no CTA',variable:'CTA',a:'No CTA',b:'With CTA'},
+tc:{name:'T&C type',variable:'T&C type',a:'T&C type A',b:'T&C type B'},
+concept:{name:'Creative concept',variable:'Creative concept',a:'Concept A',b:'Concept B'},
+format:{name:'Video vs static',variable:'Format',a:'Static',b:'Video'},
+offer:{name:'Offer size',variable:'Offer',a:'Offer A',b:'Offer B'},
+template:{name:'Template comparison',variable:'Template',a:'Template A',b:'Template B'},
+custom:{name:'',variable:'',a:'',b:''}};
+const DEF={rules:{draw:10,minRegs:10,minSpend:0,s1n:10,s1w:8,s2n:15,s2w:12},exps:[],
+bench:Object.fromEntries(REG.map(r=>[r,{cpr:15,cpa:100,minSpend:300,minRegs:20,tol:15}])),
+cre:[],notes:[],cal:[],hist:[]};
+let S,ui={tab:'cal',exp:null,newExp:false};
+try{S=JSON.parse(localStorage.getItem('ctl2'))}catch(e){}
+S=Object.assign(JSON.parse(JSON.stringify(DEF)),S||{});
+const save=()=>{try{localStorage.setItem('ctl2',JSON.stringify(S))}catch(e){alert('Could not save in this browser (storage full?). Export your data from Rules & data.')}};
+const $=i=>document.getElementById(i);
+const v=i=>$(i).value;
+const num=i=>parseFloat(v(i))||0;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const f2=n=>isFinite(n)?n.toFixed(2):'–';
+const pct=n=>isFinite(n)?(n>0?'+':'')+(n*100).toFixed(0)+'%':'–';
+const cp=(s,r)=>r>0?s/r:Infinity;
+
+/* ---------- scoring engine ---------- */
+function evalMatch(m,R){
+ const A=m.a,B=m.b,ca=cp(A.s,A.r),cb=cp(B.s,B.r);
+ const out={ca,cb,pa:cp(A.s,A.f),pb:cp(B.s,B.f)};
+ if(A.s<R.minSpend||B.s<R.minSpend){return{...out,st:'invalid',why:'Spend below minimum'}}
+ if(A.r+B.r<R.minRegs){return{...out,st:'invalid',why:'Too few registrations'}}
+ const lo=Math.min(ca,cb),hi=Math.max(ca,cb),gap=hi===Infinity?Infinity:hi/lo-1;
+ out.gap=gap;
+ if(gap<R.draw/100)return{...out,st:'draw'};
+ return{...out,st:ca<cb?'A':'B'};
+}
+function verdict(e){
+ const R=e.rules,ev=e.matches.map(m=>({m,e:evalMatch(m,R)}));
+ const valid=ev.filter(x=>x.e.st!=='invalid');
+ const dec=valid.filter(x=>x.e.st==='A'||x.e.st==='B');
+ const tally=(arr)=>({A:arr.filter(x=>x.e.st==='A').length,B:arr.filter(x=>x.e.st==='B').length});
+ const n=dec.length,all=tally(dec);
+ const sum=(k,f)=>valid.reduce((t,x)=>t+x.m[k][f],0);
+ const pooled={cprA:cp(sum('a','s'),sum('a','r')),cprB:cp(sum('b','s'),sum('b','r')),cpaA:cp(sum('a','s'),sum('a','f')),cpaB:cp(sum('b','s'),sum('b','f'))};
+ const lifts=valid.map(x=>x.e.cb/x.e.ca-1).filter(isFinite).sort((p,q)=>p-q);
+ const med=lifts.length?(lifts.length%2?lifts[(lifts.length-1)/2]:(lifts[lifts.length/2-1]+lifts[lifts.length/2])/2):NaN;
+ let res={ev,valid,dec,n,all,pooled,med,state:'run',title:'',detail:'',winner:null};
+ const chk=(k,w)=>{const t=tally(dec.slice(0,k));return t.A>=w?'A':t.B>=w?'B':null};
+ const lead=all.A>all.B?'A':'B',share=n?Math.max(all.A,all.B)/n:0;
+ if(n<R.s1n){res.title='In progress';res.detail=`${n} of ${R.s1n} decisive matches. A winner needs ${R.s1w}/${R.s1n}.`+(n&&share>=.7?` Directional signal: ${lead} leads ${Math.max(all.A,all.B)}/${n}, not confirmed yet.`:'');return res}
+ let w=chk(R.s1n,R.s1w);
+ if(w){res.state='win';res.winner=w;res.title=`Winner: ${w==='A'?e.aDesc:e.bDesc}`;res.detail=`Confirmed at stage 1 with ${R.s1w}+ wins in the first ${R.s1n} decisive matches.`}
+ else if(n<R.s2n){res.title='Extend the test';res.detail=`No ${R.s1w}/${R.s1n} winner. Add matches until ${R.s2n} decisive (now ${n}). A winner then needs ${R.s2w}/${R.s2n}.`}
+ else{w=chk(R.s2n,R.s2w);
+  if(w){res.state='win';res.winner=w;res.title=`Winner: ${w==='A'?e.aDesc:e.bDesc}`;res.detail=`Confirmed at final stage with ${R.s2w}+ wins in the first ${R.s2n} decisive matches.`}
+  else{res.state='no';res.title='Concluded: no real impact';res.detail=`No version reached ${R.s2w}/${R.s2n}. Hard stop reached.`}}
+ if(res.winner){const wp=res.winner==='A'?[pooled.cpaA,pooled.cpaB]:[pooled.cpaB,pooled.cpaA];
+  if(isFinite(wp[0])&&isFinite(wp[1])&&wp[0]>wp[1]*1.1)res.detail+=' Guardrail: wins on CPR but pooled CPA is more than 10% worse.'}
+ return res}
+
+function casinoStatus(c){
+ const b=S.bench[c.region]||S.bench.Spain,cpr=cp(c.spend,c.regs),cpa=cp(c.spend,c.ftds),tol=1+b.tol/100;
+ if(c.spend>=b.minSpend&&c.regs>0&&cpr>b.cpr*tol)return['Fail','l','CPR above benchmark'];
+ if(c.spend>=b.minSpend&&c.regs===0)return['Fail','l','Spend reached minimum with no registrations'];
+ if(c.spend>=b.cpa*3&&c.ftds===0)return['Fail','l','Spent 3x target CPA with no FTD'];
+ if(c.regs>=b.minRegs&&c.ftds>0&&cpr<=b.cpr&&cpa<=b.cpa*tol)return['Pass','','Beats CPR and CPA benchmarks'];
+ if(c.regs>=b.minRegs&&cpa>b.cpa*tol)return['Fail','l','CPA above benchmark'];
+ return['Needs data','n','Not enough volume yet']}
+
+/* ---------- views ---------- */
+const ICO={cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',exp:'<circle cx="12" cy="12" r="9"/><path d="M12 8.2l3.2 2.3-1.2 3.8H10l-1.2-3.8z"/><path d="M12 8.2V3M15.2 10.5l4.6-1.6M14 14.3l2.8 3.9M10 14.3l-2.8 3.9M8.8 10.5L4.2 8.9"/>',team:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>',cas:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',hist:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',lrn:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',set:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'};
+const ico=k=>`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+const ART=`<svg class="pitch" viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#b388ff" stroke-opacity=".16" stroke-width="2"><rect x="12" y="12" width="776" height="196" rx="8"/><path d="M400 12v196"/><circle cx="400" cy="110" r="40"/><rect x="12" y="62" width="96" height="96"/><rect x="692" y="62" width="96" height="96"/><path d="M108 88a28 28 0 0 1 0 44M692 88a28 28 0 0 0 0 44"/></g></svg>
+<svg class="art" viewBox="0 0 420 190" aria-hidden="true"><defs><linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9a6ff"/><stop offset="1" stop-color="#7c3aed"/></linearGradient><clipPath id="cb"><circle r="46"/></clipPath><polygon id="pg" points="0,-15 14.3,-4.6 8.8,12.1 -8.8,12.1 -14.3,-4.6"/></defs>
+<g transform="translate(26 36) rotate(-14 44 60)"><rect width="88" height="120" rx="11" fill="#f5f0ff"/><path d="M44 30C44 30 20 50 20 68a13 13 0 0 0 22 9c-1 10-4 16-9 20h22c-5-4-8-10-9-20a13 13 0 0 0 22-9C68 50 44 30 44 30z" fill="#5b21b6"/><text x="10" y="24" font-size="17" font-weight="800" fill="#5b21b6" font-family="Unbounded,sans-serif">A</text></g>
+<g transform="translate(168 62)"><circle r="46" fill="url(#gc)"/><circle r="38" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="12 12" opacity=".9"/><circle r="26" fill="#1b0e36"/><text y="6" text-anchor="middle" font-size="17" font-weight="800" fill="#e8dcff" font-family="Unbounded,sans-serif">50</text></g>
+<g transform="translate(290 112)"><circle r="46" fill="#f5f0ff"/><g clip-path="url(#cb)" fill="#1b0e36" stroke="#1b0e36" stroke-width="2"><use href="#pg"/><g fill="none"><path d="M0 -15V-34M14.3 -4.6L33 -11M8.8 12.1L21 28M-8.8 12.1L-21 28M-14.3 -4.6L-33 -11"/></g><use href="#pg" transform="translate(0 -46) scale(1.1)"/><use href="#pg" transform="translate(44 -14) rotate(72) scale(1.1)"/><use href="#pg" transform="translate(28 38) rotate(144) scale(1.1)"/><use href="#pg" transform="translate(-28 38) rotate(216) scale(1.1)"/><use href="#pg" transform="translate(-44 -14) rotate(288) scale(1.1)"/></g><circle r="46" fill="none" stroke="#b388ff" stroke-width="3"/></g>
+<g transform="translate(338 58) rotate(16)"><rect width="50" height="50" rx="11" fill="url(#gc)"/><g fill="#fff"><circle cx="14" cy="14" r="4.2"/><circle cx="36" cy="14" r="4.2"/><circle cx="25" cy="25" r="4.2"/><circle cx="14" cy="36" r="4.2"/><circle cx="36" cy="36" r="4.2"/></g></g>
+<g fill="#b388ff" opacity=".55" font-size="22" font-family="Instrument Sans,sans-serif"><text x="150" y="168">♦</text><text x="222" y="178">♣</text><text x="14" y="176">♥</text></g></svg>`;
+function tg(){const r=document.documentElement;r.dataset.theme=r.dataset.theme==='light'?'dark':'light';render()}
+function render(){ui.arm=null;
+ const tabs=[['cal','Match calendar'],['exp','Sports experiments'],['team','Teams'],['cas','Casino'],['hist','Historical data'],['lrn','Learnings'],['set','Rules & data']];
+ const light=document.documentElement.dataset.theme==='light';
+ $('app').innerHTML=`<header class="hero">${ART}<button class="theme" onclick="tg()">${light?'Dark mode':'Light mode'}</button>
+ <div class="in"><div class="brand"><i></i>Sports · Casino</div><h1>Creative <span>Test</span> Lab</h1><p class="tag">All creative tests in one single place</p>
+ <div class="pills"><span class="pill">${S.cal.length} matches loaded</span><span class="pill">${S.exps.length} sports tests</span><span class="pill">${S.cre.length} casino tests</span><span class="pill">${(S.hist||[]).length} historical ads</span></div></div></header>
+ <nav>${tabs.map(t=>`<button class="${ui.tab===t[0]?'on':''}" onclick="go('${t[0]}')">${ico(t[0])}${t[1]}</button>`).join('')}</nav><div id="view"></div>`;
+ $('view').innerHTML={exp:vExp,cas:vCas,lrn:vLrn,set:vSet,cal:vCal,team:vTeam,hist:vHist}[ui.tab]();
+ if(ui.tab==='exp'&&ui.newExp)pick('cta');if(ui.tab==='cal'&&ui.cm&&ui.ct==='res')cmCalc();if(ui.tab==='cas'&&ui.cx)cxCalc();if(ui.tab==='lrn')chatDraw();
+}
+const go=t=>{ui.tab=t;ui.exp=null;ui.cx=null;ui.cn=false;ui.cm=null;ui.newExp=false;render()};
+
+function chipFor(e,r){
+ const t=r.state;return `<span class="chip ${t==='win'?'':t==='no'?'n':'d'}">${esc(r.title.split(':')[0])}</span>`}
+function vExp(){
+ if(ui.newExp)return vNew();
+ if(ui.exp)return vDetail(S.exps.find(e=>e.id===ui.exp));
+ return `<div class="row" style="justify-content:space-between;margin-bottom:10px"><p class="mut" style="margin:0">Each match compares version A and B on cost per registration (CPR).</p><button class="b" onclick="ui.newExp=true;render()">New experiment</button></div>
+ <div class="list">${S.exps.length?S.exps.map(e=>{const r=verdict(e);return `<div class="card item" onclick="ui.exp='${e.id}';render()"><div><b>${esc(e.name)}</b><div class="mut">${esc(e.region)} · ${esc(e.variable)} · ${r.n} decisive / ${e.matches.length} matches</div></div>${chipFor(e,r)}</div>`}).join(''):'<div class="card empty">No experiments yet. Create one to start logging matches.</div>'}</div>`}
+function vNew(){return `<div class="card"><h3>New experiment</h3><div class="row">
+ <label>Test type<select id="n_type" onchange="pick(this.value)">${Object.entries(PRESETS).map(([k,p])=>`<option value="${k}">${k==='custom'?'Custom test':p.name}</option>`).join('')}</select></label>
+ <label>Name<input id="n_name"></label><label>Variable isolated<input id="n_var"></label>
+ <label>Region<select id="n_reg">${REG.map(r=>`<option>${r}</option>`).join('')}</select></label></div><div class="row" style="margin-top:10px">
+ <label>Version A<input id="n_a"></label><label>Version B<input id="n_b"></label></div>
+ <div class="row" style="margin-top:10px"><label>Hypothesis (optional)<input id="n_h" placeholder="e.g. Adding a CTA lowers CPR"></label></div>
+ <p class="mut">Rules are locked from the current Rules settings (draw under ${S.rules.draw}%, winner ${S.rules.s1w}/${S.rules.s1n}, extended ${S.rules.s2w}/${S.rules.s2n}). Everything except the variable must be identical across A and B.</p>
+ <button class="b" onclick="addExp()">Create experiment</button> <button class="b g" onclick="go('exp')">Cancel</button></div>`}
+function pick(k){const p=PRESETS[k];$('n_name').value=p.name;$('n_var').value=p.variable;$('n_a').value=p.a;$('n_b').value=p.b}
+function addExp(){
+ if(!v('n_name').trim()||!v('n_a').trim()||!v('n_b').trim())return alert('Add a name and both versions.');
+ const e={id:uid(),name:v('n_name'),variable:v('n_var'),region:v('n_reg'),aDesc:v('n_a'),bDesc:v('n_b'),hyp:v('n_h'),rules:{...S.rules},matches:[],created:new Date().toISOString().slice(0,10)};
+ S.exps.unshift(e);save();ui.newExp=false;ui.exp=e.id;render()}
+function vDetail(e){
+ const r=verdict(e),R=e.rules,P=r.pooled;
+ const chip=x=>x.e.st==='A'?'<span class="chip">A wins</span>':x.e.st==='B'?'<span class="chip">B wins</span>':x.e.st==='draw'?'<span class="chip d">Draw</span>':`<span class="chip n" title="${esc(x.e.why)}">Invalid</span>`;
+ return `<p><button class="b g" onclick="go('exp')">Back</button></p>
+ <h2 style="margin-top:0">${esc(e.name)}</h2><p class="sub">${esc(e.region)} · A: ${esc(e.aDesc)} · B: ${esc(e.bDesc)}${e.hyp?' · '+esc(e.hyp):''}</p>
+ <div class="card verdict ${r.state==='run'||r.title==='Extend the test'?'run':r.state==='no'?'no':''}"><div class="big">${esc(r.title)}</div><div>${esc(r.detail)}</div>
+ <div class="mut">Tally of decisive matches: A ${r.all.A} · B ${r.all.B} · draws ${r.valid.length-r.n} · invalid ${e.matches.length-r.valid.length}</div></div>
+ <div class="grid"><div class="card stat"><span class="mut">Pooled CPR, A / B</span><b>${f2(P.cprA)} / ${f2(P.cprB)}</b></div>
+ <div class="card stat"><span class="mut">Pooled CPA, A / B</span><b>${f2(P.cpaA)} / ${f2(P.cpaB)}</b></div>
+ <div class="card stat"><span class="mut">Median CPR change, B vs A</span><b>${pct(r.med)}</b></div></div>
+ <h3 style="margin-top:14px">Matches</h3><div class="card ov">${e.matches.length?`<table><tr><th>Match</th><th class="t">Tags</th><th>Spend A</th><th>Regs A</th><th>FTD A</th><th>CPR A</th><th>Spend B</th><th>Regs B</th><th>FTD B</th><th>CPR B</th><th>Gap</th><th class="t">Result</th><th></th></tr>
+ ${r.ev.map(x=>{const m=x.m;return `<tr><td>${esc(m.name)}<div class="mut">${esc(m.date)}</div></td><td class="t mut">${esc(m.tags)}</td><td>${m.a.s}</td><td>${m.a.r}</td><td>${m.a.f}</td><td>${f2(x.e.ca)}</td><td>${m.b.s}</td><td>${m.b.r}</td><td>${m.b.f}</td><td>${f2(x.e.cb)}</td><td>${x.e.gap!==undefined&&isFinite(x.e.gap)?(x.e.gap*100).toFixed(0)+'%':'–'}</td><td class="t">${chip(x)}</td><td><button class="x" onclick="delMatch('${e.id}','${m.id}')">Remove</button></td></tr>`}).join('')}</table>`:'<div class="empty">No matches logged yet.</div>'}</div>
+ <div class="card"><h3>Add match result</h3><div class="row"><label>Match<input id="m_name" placeholder="Barça vs Real"></label><label>Date<input id="m_date" type="date"></label><label>Tags<input id="m_tags" placeholder="La Liga, top tier, 3d"></label></div>
+ <div class="row" style="margin-top:8px"><label>Spend A<input id="aS" type="number" min="0" step="any"></label><label>Regs A<input id="aR" type="number" min="0"></label><label>FTD A<input id="aF" type="number" min="0"></label>
+ <label>Spend B<input id="bS" type="number" min="0" step="any"></label><label>Regs B<input id="bR" type="number" min="0"></label><label>FTD B<input id="bF" type="number" min="0"></label></div>
+ <p style="margin-bottom:0"><button class="b" onclick="addMatch('${e.id}')">Add match</button></p>
+ <details style="margin-top:12px"><summary>Paste CSV instead</summary><p class="mut">One match per line: name,date,tags,spendA,regsA,ftdA,spendB,regsB,ftdB (tags without commas)</p><textarea id="csv"></textarea><button class="b g" onclick="csvImport('${e.id}')">Import rows</button></details></div>
+ <p class="mut">Locked rules: draw under ${R.draw}% CPR gap · valid needs ${R.minRegs}+ combined registrations${R.minSpend?` and ${R.minSpend}+ spend per version`:''} · winner ${R.s1w}/${R.s1n} decisive, else extend to ${R.s2w}/${R.s2n}, then stop.</p>
+ <button class="x" onclick="delExp('${e.id}')">Delete experiment</button>`}
+function addMatch(id){
+ if(!v('m_name').trim())return alert('Name the match.');
+ const e=S.exps.find(x=>x.id===id);
+ e.matches.push({id:uid(),name:v('m_name'),date:v('m_date'),tags:v('m_tags'),a:{s:num('aS'),r:num('aR'),f:num('aF')},b:{s:num('bS'),r:num('bR'),f:num('bF')}});
+ save();render()}
+function csvImport(id){
+ const e=S.exps.find(x=>x.id===id);let n=0;
+ v('csv').split('\n').forEach(l=>{const c=l.split(',').map(s=>s.trim());if(c.length<9||isNaN(parseFloat(c[3])))return;
+  e.matches.push({id:uid(),name:c[0],date:c[1],tags:c[2],a:{s:+c[3]||0,r:+c[4]||0,f:+c[5]||0},b:{s:+c[6]||0,r:+c[7]||0,f:+c[8]||0}});n++});
+ save();render();if(!n)alert('No valid rows found. Expected 9 comma-separated columns.')}
+function delMatch(id,mid){const e=S.exps.find(x=>x.id===id);const g=e.matches.find(m=>m.id===mid);if(g&&g.calId){const c=S.cal.find(x=>x.id===g.calId);if(c){c.a=c.b=null}}e.matches=e.matches.filter(m=>m.id!==mid);save();render()}
+function delExp(id){if(!sure('de'))return;S.exps=S.exps.filter(e=>e.id!==id);save();go('exp')}
+
+const CST={testing:'Testing',succeeded:'Succeeded',failed:'Failed',nodata:'Not enough data'};
+const cst=c=>c.status||'testing';
+function vCas(){
+ if(ui.cx)return vCX(S.cre.find(c=>c.id===ui.cx));
+ const b=S.bench,f=ui.cf||'testing',rg=ui.ccr||'all',reg=S.cre.filter(c=>rg==='all'||c.region===rg),q=(ui.fq||'').toLowerCase();
+ const uniq=(arr,k)=>[...new Set(arr.map(c=>(c[k]||'').trim()).filter(Boolean))].sort((x,y)=>x.localeCompare(y));
+ const F={game:ui.fg||'',offer:ui.fo||'',concept:ui.fc||'',format:ui.ff||''};
+ const list=reg.filter(c=>Object.entries(F).every(([k,x])=>!x||(c[k]||'').trim()===x)&&(!q||[c.name,c.hyp,c.concept,c.game,c.offer].join(' ').toLowerCase().includes(q))),rows=list.filter(c=>cst(c)===f);
+ const sel=(key,label,k,vals)=>`<label>${label}<select onchange="ui.${key}=this.value;render()"><option value="">All</option>${vals.map(x=>`<option ${F[k]===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
+ const dl=(id,k)=>`<datalist id="${id}">${uniq(S.cre,k).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`;
+ const filtersOn=Object.values(F).some(Boolean)||q;
+ const ts=list.reduce((t,c)=>t+(c.spend||0),0),tr=list.reduce((t,c)=>t+(c.regs||0),0),tf=list.reduce((t,c)=>t+(c.ftds||0),0);
+ const bench=`<details class="card"><summary>Benchmarks by region</summary><p class="mut">Placeholder values, set your real targets. Tolerance is how far above target still counts as acceptable. Benchmarks give a suggestion on each experiment; you decide the outcome.</p><div class="ov"><table><tr><th>Region</th><th>Target CPR</th><th>Target CPA</th><th>Min spend</th><th>Min regs to pass</th><th>Tolerance %</th></tr>
+ ${REG.map(r=>`<tr><td>${r}</td>${['cpr','cpa','minSpend','minRegs','tol'].map(k=>`<td><input type="number" value="${b[r][k]}" style="width:84px" onchange="S.bench['${r}'].${k}=+this.value;save()"></td>`).join('')}</tr>`).join('')}</table></div></details>`;
+ const form=ui.cn?`<div class="card"><h3>New casino experiment</h3><p class="mut">Every field is optional. The experiment starts in Testing; you close it from there. Start typing in concept, game or offer to reuse earlier names, which keeps the filters clean.</p>
+ <div class="row"><label>Creative name<input id="k_name"></label><label>Concept<input id="k_con" list="dl_con" placeholder="theme, mechanic"></label><label>Game<input id="k_game" list="dl_game"></label><label>Offer<input id="k_off" list="dl_off" placeholder="e.g. 50 free spins"></label>
+ <label>Format<select id="k_fmt"><option value="">Not set</option><option>Static</option><option>Video</option></select></label>
+ <label>Region<select id="k_reg">${REG.map(r=>`<option ${r===rg?'selected':''}>${r}</option>`).join('')}</select></label></div>
+ ${dl('dl_con','concept')}${dl('dl_game','game')}${dl('dl_off','offer')}
+ <div class="row" style="margin-top:10px"><label style="flex-basis:100%">Hypothesis<input id="k_hyp" placeholder="e.g. A free-spins offer on this game brings registrations under target CPR"></label></div>
+ <p style="margin-bottom:0"><button class="b" onclick="newCre()">Create experiment</button> <button class="b g" onclick="ui.cn=false;render()">Cancel</button></p></div>`:'';
+ const body=rows.map(c=>{const cpr=cp(c.spend,c.regs),cpa=cp(c.spend,c.ftds),k=casinoStatus(c);
+  return `<tr style="cursor:pointer" onclick="ui.cx='${c.id}';render()"><td class="t">${esc(c.name)}<div class="mut">${esc(c.hyp)}</div></td><td class="t">${esc(c.concept)}</td><td class="t">${esc(c.game)}</td><td class="t">${esc(c.offer)}</td><td class="t">${c.format?`<span class="chip n">${esc(c.format)}</span>`:''}</td><td class="t">${esc(c.region)}</td><td>${c.spend||0}</td><td>${c.regs||0}</td><td>${f2(cpr)}</td><td>${c.ftds||0}</td><td>${f2(cpa)}</td><td class="t">${f==='testing'?`<span class="chip ${k[1]}" title="${esc(k[2])}">${k[0]}</span><div class="mut">${esc(k[2])}</div>`:`<span class="mut">${esc(c.note)}</span>`}</td></tr>`}).join('');
+ return `<div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="seg" style="margin:0"><button class="b g ${rg==='all'?'on':''}" onclick="ui.ccr='all';ui.fg=ui.fo=ui.fc=ui.ff='';render()">All regions</button>${REG.map(r=>`<button class="b g ${rg===r?'on':''}" onclick="ui.ccr='${r}';ui.fg=ui.fo=ui.fc=ui.ff='';render()">${r}</button>`).join('')}</div><button class="b" onclick="ui.cn=!ui.cn;render()">New experiment</button></div>
+ ${form}${bench}
+ <div class="card"><div class="row">${sel('fc','Concept','concept',uniq(reg,'concept'))}${sel('fg','Game','game',uniq(reg,'game'))}${sel('fo','Offer','offer',uniq(reg,'offer'))}${sel('ff','Format','format',['Static','Video'])}
+ <label>Search<input id="fq" value="${esc(ui.fq||'')}" oninput="ui.fq=this.value;const p=this.selectionStart;render();const i=$('fq');i.focus();i.setSelectionRange(p,p)"></label>${filtersOn?`<button class="b g" onclick="ui.fg=ui.fo=ui.fc=ui.ff=ui.fq='';render()">Clear filters</button>`:''}</div>
+ <p class="mut" style="margin-bottom:0">${list.length} of ${reg.length} experiments${filtersOn?' match these filters':''}. Combined for this selection: spend ${ts.toFixed(0)}, ${tr} registrations, CPR ${f2(cp(ts,tr))}, ${tf} FTDs, CPA ${f2(cp(ts,tf))}.</p></div>
+ <div class="seg">${Object.entries(CST).map(([k,l])=>`<button class="b g ${f===k?'on':''}" onclick="ui.cf='${k}';render()">${l} (${list.filter(c=>cst(c)===k).length})</button>`).join('')}</div>
+ <div class="card ov">${rows.length?`<table><tr><th class="t">Creative</th><th class="t">Concept</th><th class="t">Game</th><th class="t">Offer</th><th class="t">Format</th><th class="t">Region</th><th>Spend</th><th>Regs</th><th>CPR</th><th>FTDs</th><th>CPA</th><th class="t">${f==='testing'?'Benchmark check':'Conclusion'}</th></tr>${body}</table>`:`<div class="empty">${filtersOn?'No experiments match these filters.':f==='testing'?'Nothing in testing. Open a new experiment to start.':'Nothing here yet.'}</div>`}</div>`}
+function saveDet(id){const c=S.cre.find(x=>x.id===id);c.name=v('ed_name').trim()||c.name;c.concept=v('ed_con');c.game=v('ed_game');c.offer=v('ed_off');c.format=v('ed_fmt');c.hyp=v('ed_hyp');save();render();alert('Details saved.')}
+function newCre(){
+ const nm=v('k_name').trim();
+ const c={id:uid(),name:nm||'Experiment '+(S.cre.length+1),concept:v('k_con'),game:v('k_game'),offer:v('k_off'),format:v('k_fmt'),region:v('k_reg'),hyp:v('k_hyp'),spend:0,regs:0,ftds:0,status:'testing',note:'',created:new Date().toISOString().slice(0,10)};
+ S.cre.unshift(c);save();ui.cn=false;ui.cf='testing';ui.cx=c.id;render()}
+function vCX(c){
+ const bm=S.bench[c.region]||S.bench.Spain,inp=(i,val)=>`<label>${i==='s'?'Spend':i==='r'?'Registrations':'FTDs'}<input id="cx_${i}" type="number" min="0" step="any" value="${val||''}" oninput="cxCalc()"></label>`;
+ return `<p><button class="b g" onclick="ui.cx=null;render()">Back to casino</button></p>
+ <h2 style="margin-top:0">${esc(c.name)} <span class="chip ${cst(c)==='succeeded'?'':cst(c)==='failed'?'l':cst(c)==='nodata'?'d':'n'}">${CST[cst(c)]}</span></h2>
+ <p class="sub">${esc(c.region)}${c.concept?' · '+esc(c.concept):''}${c.game?' · '+esc(c.game):''}${c.offer?' · '+esc(c.offer):''}${c.format?' · '+esc(c.format):''}</p>
+ ${c.hyp?`<div class="card"><b>Hypothesis</b><div>${esc(c.hyp)}</div></div>`:''}
+ <details class="card"><summary>Edit details</summary><div class="row" style="margin-top:10px"><label>Name<input id="ed_name" value="${esc(c.name)}"></label><label>Concept<input id="ed_con" value="${esc(c.concept)}"></label><label>Game<input id="ed_game" value="${esc(c.game)}"></label><label>Offer<input id="ed_off" value="${esc(c.offer)}"></label><label>Format<select id="ed_fmt"><option value="">Not set</option><option ${c.format==='Static'?'selected':''}>Static</option><option ${c.format==='Video'?'selected':''}>Video</option></select></label></div><div class="row" style="margin-top:10px"><label style="flex-basis:100%">Hypothesis<input id="ed_hyp" value="${esc(c.hyp)}"></label></div><p style="margin-bottom:0"><button class="b g" onclick="saveDet('${c.id}')">Save details</button></p></details>
+ <div class="card"><h3>Metrics</h3><div class="row">${inp('s',c.spend)}${inp('r',c.regs)}${inp('f',c.ftds)}</div>
+ <div class="grid" style="margin-top:12px"><div class="card stat"><span class="mut">CPR</span><b id="x_cpr"></b><span class="mut" id="x_cprd"></span></div><div class="card stat"><span class="mut">CPA</span><b id="x_cpa"></b><span class="mut" id="x_cpad"></span></div>
+ <div class="card stat"><span class="mut">Spend vs minimum (${bm.minSpend})</span><b id="x_sp"></b><span class="mut">Targets: CPR ${bm.cpr} · CPA ${bm.cpa}</span></div></div>
+ <p id="x_chk" style="margin-bottom:0"></p></div>
+ <div class="card"><h3>Decide the outcome</h3><div class="row"><label style="flex-basis:100%">Conclusion or learning (optional)<input id="cx_n" value="${esc(c.note)}" placeholder="e.g. Free spins on this game beat CPR target; scale in Spain"></label></div>
+ <p style="margin-bottom:0"><button class="b" onclick="setCre('${c.id}','succeeded')">Succeeded</button> <button class="b g" style="color:var(--los)" onclick="setCre('${c.id}','failed')">Failed</button> <button class="b g" onclick="setCre('${c.id}','nodata')">Not enough data</button> <button class="b g" onclick="setCre('${c.id}','testing')">${cst(c)==='testing'?'Save and keep testing':'Move back to testing'}</button></p></div>
+ <button class="x" onclick="if(sure('cd')){S.cre=S.cre.filter(x=>x.id!=='${c.id}');save();ui.cx=null;render()}">Delete experiment</button>`}
+function cxCalc(){
+ const c=S.cre.find(x=>x.id===ui.cx);if(!c||!$('cx_s'))return;
+ const g=i=>parseFloat($('cx_'+i).value)||0,sp=g('s'),rg=g('r'),ft=g('f'),bm=S.bench[c.region]||S.bench.Spain,T=(i,x)=>$(i).textContent=x;
+ const cpr=cp(sp,rg),cpa=cp(sp,ft),k=casinoStatus({region:c.region,spend:sp,regs:rg,ftds:ft});
+ T('x_cpr',f2(cpr));T('x_cpa',f2(cpa));T('x_cprd',isFinite(cpr)?pct(cpr/bm.cpr-1)+' vs target':'');T('x_cpad',isFinite(cpa)?pct(cpa/bm.cpa-1)+' vs target':'');
+ T('x_sp',bm.minSpend?Math.min(100,Math.round(sp/bm.minSpend*100))+'%':'–');
+ T('x_chk','Benchmark check: '+k[0]+'. '+k[2]+'. This is a suggestion; choose the outcome below.')}
+function setCre(id,status){
+ const c=S.cre.find(x=>x.id===id);
+ c.spend=num('cx_s');c.regs=num('cx_r');c.ftds=num('cx_f');c.note=v('cx_n');c.status=status;c.closed=status==='testing'?'':new Date().toISOString().slice(0,10);
+ save();ui.cx=null;ui.cf=status;render();alert(status==='testing'?'Saved. Still in testing.':'Moved to '+CST[status]+'.')}
+function vPlaybook(){
+ const items=[];
+ S.exps.forEach(e=>{const r=verdict(e);if(r.state==='win')items.push({k:'keep',t:`${e.region}, ${e.variable}: ${r.winner==='A'?e.aDesc:e.bDesc} beats ${r.winner==='A'?e.bDesc:e.aDesc} (${r.all[r.winner]}/${r.n} decisive).`});
+  else if(r.state==='no')items.push({k:'neutral',t:`${e.region}, ${e.variable}: no real impact after ${r.n} decisive matches. Don’t spend design time here.`});});
+ S.cre.forEach(c=>{const d=[c.concept,c.game,c.offer,c.format].filter(Boolean).join(', ')||'no details',tag=`Casino ${c.region}: “${c.name}” (${d})`;if(c.status==='succeeded')items.push({k:'keep',t:`${tag} succeeded.${c.note?' '+c.note:''}`});if(c.status==='failed')items.push({k:'avoid',t:`${tag} failed.${c.note?' '+c.note:' Spend '+c.spend+', CPR '+f2(cp(c.spend,c.regs))+'.'}`})});
+ S.notes.forEach(n=>items.push({k:n.k,t:n.t,id:n.id}));
+ const tested=new Set(S.exps.map(e=>e.region+'|'+e.variable));
+ const todo=[];REG.forEach(r=>['CTA','Headline','Offer size','Template'].forEach(x=>{if(!tested.has(r+'|'+x))todo.push(r+': '+x)}));
+ const sec=(k,t)=>{const l=items.filter(i=>i.k===k);return `<h3 style="margin-top:14px">${t}</h3>${l.length?l.map(i=>`<div class="card">${esc(i.t)}${i.id?` <button class="x" onclick="S.notes=S.notes.filter(n=>n.id!=='${i.id}');save();render()">Remove</button>`:''}</div>`).join(''):'<p class="mut">Nothing yet.</p>'}`};
+ return `<p class="sub">Built automatically from concluded experiments and casino results, plus your own notes.</p>
+ ${sec('keep','Proven: keep using')}${sec('avoid','Avoid')}${sec('neutral','No measurable impact')}
+ <h3 style="margin-top:14px">Not tested yet</h3><div class="card mut">${todo.length?esc(todo.join(' · ')):'Every core variable has an experiment in every region.'}</div>
+ <div class="card"><h3>Add a note</h3><div class="row"><label style="flex:0 0 150px">Type<select id="l_k"><option value="keep">Proven</option><option value="avoid">Avoid</option><option value="neutral">No impact</option></select></label><label style="flex:3 1 260px">Learning<input id="l_t"></label><button class="b" onclick="if(v('l_t').trim()){S.notes.push({id:uid(),k:v('l_k'),t:v('l_t')});save();render()}">Add</button></div></div>`}
+
+function vSet(){const R=S.rules,fld=(k,l)=>`<label>${l}<input type="number" value="${R[k]}" onchange="S.rules.${k}=+this.value;save()"></label>`;
+ return `<div class="card"><h3>Sports test rules</h3><p class="mut">Applied to new experiments only. Each experiment keeps its own copy, so changing rules never rewrites an old verdict.</p><div class="row">
+ ${fld('draw','Draw if CPR gap under %')}${fld('minRegs','Min combined regs per match')}${fld('minSpend','Min spend per version')}${fld('s1n','Stage 1 decisive matches')}${fld('s1w','Stage 1 wins needed')}${fld('s2n','Final decisive matches')}${fld('s2w','Final wins needed')}</div>
+ <p class="mut">CPR gap = worse CPR ÷ better CPR − 1. Only decisive matches (valid and not a draw) count toward the thresholds.</p></div>
+ <div class="card"><h3>Back up or move your data</h3><p class="mut">Data is saved in this browser only. Export regularly.</p>
+ <button class="b" onclick="dl()">Download JSON</button> <label class="b g" style="display:inline-block;padding:8px 14px;border-radius:6px;cursor:pointer">Import JSON<input type="file" accept=".json" style="display:none" onchange="imp(this)"></label>
+ <p class="mut">If the download does not start, use this box instead:</p><textarea id="js" placeholder="Export fills this box. Paste JSON here and press Load to import."></textarea>
+ <button class="b g" onclick="$('js').value=JSON.stringify(S)">Show JSON</button> <button class="b g" onclick="load()">Load pasted JSON</button></div>`}
+function dl(){const b=new Blob([JSON.stringify(S)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="creative-test-lab-backup.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function exp(){$('js').value=JSON.stringify(S)}
+function load(){try{S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(v('js')));save();go('exp')}catch(e){alert('That JSON could not be read.')}}
+function imp(i){const f=i.files[0];if(!f)return;f.text().then(t=>{$('js').value=t;load()})}
+/* ---------- match calendar ---------- */
+window.alert=m=>{let b=$('msg');if(!b){b=document.createElement('div');b.id='msg';b.className='card';b.setAttribute('role','status');const a=$('app');a.insertBefore(b,a.children[2]||null)}b.textContent=m};
+const sure=k=>{if(ui.arm===k){ui.arm=null;return true}ui.arm=k;const t=window.event&&window.event.target;if(t)t.textContent='Click again to confirm';return false};
+const isoD=s=>{s=(s||'').trim();let m=s.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})$/);return m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:s};
+const hasRes=c=>c.a&&c.b&&(c.a.s||c.b.s);
+const CODES={ES:'Spain',PT:'Portugal',CA:'Canada',DE:'Germany',GR:'Greece'};
+const regions=()=>[...new Set(S.cal.map(c=>c.region).filter(Boolean))].sort();
+const inReg=c=>!ui.cr||ui.cr==='all'||c.region===ui.cr;
+ui.pr=ui.pr||{P1:1,P2:1,P3:1};
+function addRows(rows,region){let n=0,u=0;rows.forEach(r=>{const x=S.cal.find(c=>c.region===region&&c.date===r.date&&c.home===r.home&&c.away===r.away&&c.league===r.league);
+ if(x){Object.assign(x,r);u++}else{S.cal.push({id:uid(),region,exp:'',a:null,b:null,...r});n++}});return[n,u]}
+function rowsFromSheet(J){const out=[];J.forEach(r=>{
+ let d=r.Date;if(typeof d==='number')d=new Date(Math.round((d-25569)*864e5)).toISOString().slice(0,10);else if(d instanceof Date)d=d.toISOString().slice(0,10);else d=isoD(String(d));
+ const fx=String(r.Fixture||'').replace(/^[^:]*:\s*/,'').trim();if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!fx)return;
+ const tm=typeof r.Time==='number'?new Date(Math.round(r.Time*864e5)).toISOString().slice(11,16):String(r.Time||''),p=fx.split(/\s+vs\.?\s+/i);
+ out.push({date:d,time:tm,tier:String(r.Priority||'').toUpperCase(),sport:String(r.Sport||''),league:String(r.Competition||''),home:p[0].trim(),away:(p[1]||'').trim(),intensity:String(r['Spend intensity']||'')})});return out}
+function csvRows(t,forced){const by={};t.split('\n').forEach(l=>{const c=l.split(',').map(s=>s.trim());if(c.length<4)return;const d=isoD(c[0]);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;const rg=forced||c[4]||'';(by[rg]=by[rg]||[]).push({date:d,time:'',tier:c[5]||'',sport:'',league:c[1],home:c[2],away:c[3],intensity:''})});
+ let n=0,u=0;Object.entries(by).forEach(([rg,rows])=>{const r=addRows(rows,rg);n+=r[0];u+=r[1]});return[n,u]}
+function calImport(){const[n,u]=csvRows(v('cal_csv'),v('up_reg'));save();render();alert(n||u?`Imported ${n} new, ${u} updated.`:'No valid rows found. Expected: date,league,home,away[,region,tier].')}
+async function importFiles(inp){
+ if(typeof XLSX==='undefined'){alert('The spreadsheet reader did not load. Check your connection and reload the page.');return}
+ const forced=v('up_reg'),msgs=[];
+ for(const f of inp.files){try{
+  if(/\.(csv|txt)$/i.test(f.name)){const r=csvRows(await f.text(),forced);msgs.push(`${f.name}: ${r[0]} new, ${r[1]} updated`);continue}
+  const wb=XLSX.read(await f.arrayBuffer(),{type:'array'}),ws=wb.Sheets.Calendar||wb.Sheets[wb.SheetNames[0]];
+  let region=forced;
+  if(!region&&wb.Sheets.About)XLSX.utils.sheet_to_json(wb.Sheets.About,{header:1}).forEach(r=>{if(String(r[0]).trim().toLowerCase()==='market')region=String(r[1]).replace(/\s*\(.*\)/,'').trim()});
+  if(!region){const m=f.name.match(/[-_ ]([A-Z]{2})[-_ .]/);if(m&&CODES[m[1]])region=CODES[m[1]]}
+  if(!region){msgs.push(`${f.name}: market not found. Pick a region in the dropdown and upload again.`);continue}
+  const r=addRows(rowsFromSheet(XLSX.utils.sheet_to_json(ws,{defval:''})),region);ui.cr=region;msgs.push(`${f.name} to ${region}: ${r[0]} new, ${r[1]} updated`)
+ }catch(e){msgs.push(`${f.name}: could not be read`)}}
+ save();render();alert(msgs.join(' | '))}
+function regionBar(){const cnt=r=>S.cal.filter(c=>r==='all'||c.region===r).length,all=!ui.cr||ui.cr==='all';
+ return `<div class="seg"><button class="b g ${all?'on':''}" onclick="ui.cr='all';render()">All regions (${cnt('all')})</button>${regions().map(r=>`<button class="b g ${ui.cr===r?'on':''}" onclick="ui.cr='${r}';ui.cs='';ui.cc='';render()">${esc(r)} (${cnt(r)})</button>`).join('')}</div>`}
+function tp(p){ui.pr[p]=ui.pr[p]?0:1;render()}
+function vCal(){
+ if(ui.cm)return vCM(S.cal.find(c=>c.id===ui.cm));
+ const st=c=>!c.exp?['Untested','n']:hasRes(c)?['Result logged','']:['Test planned','d'];
+ const base=S.cal.filter(inReg),q=(ui.cq||'').toLowerCase();
+ const sports=[...new Set(base.map(c=>c.sport).filter(Boolean))].sort(),comps=[...new Set(base.filter(c=>!ui.cs||c.sport===ui.cs).map(c=>c.league).filter(Boolean))].sort();
+ const rows=base.filter(c=>(!/^P[123]$/.test(c.tier)||ui.pr[c.tier])&&(!ui.cs||c.sport===ui.cs)&&(!ui.cc||c.league===ui.cc)&&(!q||(c.home+' '+c.away+' '+c.league).toLowerCase().includes(q))).sort((x,y)=>(x.date+(x.time||'')).localeCompare(y.date+(y.time||'')));
+ let last='',body='';
+ rows.forEach(c=>{if(c.date!==last){last=c.date;body+=`<tr><td colspan="7" class="t" style="background:var(--bg)"><b>${new Date(c.date+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})}</b></td></tr>`}
+  const s=st(c),pc=c.tier==='P1'?'':c.tier==='P2'?'d':'n';
+  body+=`<tr style="cursor:pointer" onclick="ui.cm='${c.id}';ui.ct='setup';ui.ne=false;render()"><td class="t">${esc(c.time)}</td><td class="t"><span class="chip ${pc}">${esc(c.tier||'–')}</span></td><td class="t">${esc(c.sport)}</td><td class="t">${esc(c.league)}</td><td class="t">${esc(c.home)}${c.away?' vs '+esc(c.away):''}</td><td class="t mut">${esc(c.intensity)}</td><td class="t"><span class="chip ${s[1]}">${s[0]}</span></td></tr>`});
+ const cnt=p=>base.filter(c=>c.tier===p).length;
+ return `${regionBar()}
+ <details class="card" ${S.cal.length?'':'open'}><summary>Upload calendars</summary>
+ <p class="mut">Upload your .xlsx calendar files (a Calendar sheet plus an About sheet). The market is read from the About sheet, so the Spain file lands in Spain and the Portugal file in Portugal. Select several files at once, and upload new months any time: matches already loaded are updated, not duplicated.</p>
+ <div class="row"><label>Region<select id="up_reg"><option value="">Auto-detect from file</option>${REG.map(r=>`<option>${r}</option>`).join('')}</select></label></div>
+ <p><label class="b" style="display:inline-block;padding:8px 14px;border-radius:6px;cursor:pointer">Choose calendar files<input type="file" multiple accept=".xlsx,.csv,.txt" style="display:none" onchange="importFiles(this)"></label></p>
+ <details><summary>Paste CSV rows instead</summary><p class="mut">date,league,home,away,region,tier (region and tier optional; the dropdown above overrides region)</p><textarea id="cal_csv"></textarea><button class="b g" onclick="calImport()">Import pasted rows</button></details></details>
+ <div class="seg">${['P1','P2','P3'].map(p=>`<button class="b g ${ui.pr[p]?'on':''}" onclick="tp('${p}')">${p} (${cnt(p)})</button>`).join('')}</div>
+ <div class="row" style="margin-bottom:10px"><label>Sport<select onchange="ui.cs=this.value;ui.cc='';render()"><option value="">All sports</option>${sports.map(x=>`<option ${ui.cs===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
+ <label>Competition<select onchange="ui.cc=this.value;render()"><option value="">All competitions</option>${comps.map(x=>`<option ${ui.cc===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
+ <label>Search team<input id="cq" value="${esc(ui.cq||'')}" oninput="ui.cq=this.value;const p=this.selectionStart;render();const i=$('cq');i.focus();i.setSelectionRange(p,p)"></label></div>
+ <p class="mut">${rows.length} of ${base.length} matches shown · ${base.filter(hasRes).length} with results</p>
+ <div class="card ov">${rows.length?`<table><tr><th>Time</th><th class="t">Priority</th><th class="t">Sport</th><th class="t">Competition</th><th class="t">Fixture</th><th class="t">Spend</th><th class="t">Status</th></tr>${body}</table>`:`<div class="empty">${S.cal.length?'No matches for these filters.':'No matches yet. Upload a calendar to start assigning tests.'}</div>`}</div>`}
+function syncMatch(c){S.exps.forEach(e=>e.matches=e.matches.filter(m=>m.calId!==c.id));
+ const e=S.exps.find(x=>x.id===c.exp);
+ if(e&&hasRes(c))e.matches.push({id:uid(),calId:c.id,name:c.home+(c.away?' vs '+c.away:''),date:c.date,tags:[c.league,c.tier].filter(Boolean).join(', '),a:{...c.a},b:{...c.b}})}
+function vCM(c){
+ const e=S.exps.find(x=>x.id===c.exp),t=ui.ct||'setup';
+ return `<p><button class="b g" onclick="ui.cm=null;ui.ne=false;render()">Back to calendar</button></p>
+ <h2 style="margin-top:0">${esc(c.home)}${c.away?' vs '+esc(c.away):''}</h2><p class="sub">${esc(c.date)}${c.time?' '+esc(c.time):''} · ${esc(c.league)}${c.region?' · '+esc(c.region):''}${c.tier?' · '+esc(c.tier):''}${c.sport?' · '+esc(c.sport):''}</p>
+ <nav><button class="${t==='setup'?'on':''}" onclick="ui.ct='setup';render()">Test setup</button><button class="${t==='res'?'on':''}" onclick="ui.ct='res';render()">Results</button></nav>
+ ${t==='res'?cmRes(c,e):cmSetup(c,e)}`}
+function cmSetup(c,e){
+ const opts=S.exps.filter(x=>!c.region||x.region===c.region||x.id===c.exp);
+ let h=`<div class="card"><h3>Test on this match</h3>${e?`<p><b>${esc(e.name)}</b><br><span class="mut">Variable: ${esc(e.variable)} · A: ${esc(e.aDesc)} · B: ${esc(e.bDesc)}</span></p>`:'<p class="mut">No test assigned yet. Assign an existing experiment or open a new one for this match.</p>'}
+ <div class="row"><label>Assign an existing experiment${c.region?' ('+esc(c.region)+')':''}<select id="cm_exp"><option value="">No test</option>${opts.map(x=>`<option value="${x.id}" ${x.id===c.exp?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label><button class="b g" onclick="assignExp('${c.id}')">Save assignment</button></div>
+ <p style="margin-bottom:0"><button class="b" onclick="ui.ne=!ui.ne;render()">${ui.ne?'Cancel':'Open new experiment'}</button></p></div>`;
+ if(ui.ne)h+=`<div class="card"><h3>New experiment from ${esc(c.home)}${c.away?' vs '+esc(c.away):''}</h3>
+ <p class="mut">Every field is optional. The experiment is not limited to this match: assign it to more matches and they are scored together (${S.rules.s1w}/${S.rules.s1n} decisive matches, then ${S.rules.s2w}/${S.rules.s2n}).</p>
+ <div class="row"><label>Test type<select id="n_type" onchange="pickM(this.value,'${c.id}')"><option value="">Choose a type</option>${Object.entries(PRESETS).map(([k,p])=>`<option value="${k}">${k==='custom'?'Custom test':esc(p.name)}</option>`).join('')}</select></label><label>Name<input id="n_name" placeholder="Filled in automatically if empty"></label></div>
+ <div class="row" style="margin-top:10px"><label style="flex-basis:100%">Variable being tested<input id="n_var" placeholder="e.g. CTA, or your own: Player image"></label></div>
+ <p class="mut">Test one variable at a time. If you list several, you won’t be able to tell which one caused the difference.</p>
+ <div class="row"><label>Version A<input id="n_a"></label><label>Version B<input id="n_b"></label></div>
+ <div class="row" style="margin-top:10px"><label style="flex-basis:100%">Hypothesis<input id="n_h" placeholder="e.g. A CTA lowers CPR on top matches"></label></div>
+ <p style="margin-bottom:0"><button class="b" onclick="newExpM('${c.id}')">Create and assign to this match</button></p></div>`;
+ h+=`<p><button class="x" onclick="if(sure('rm')){S.exps.forEach(e=>e.matches=e.matches.filter(m=>m.calId!=='${c.id}'));S.cal=S.cal.filter(x=>x.id!=='${c.id}');save();ui.cm=null;render()}">Remove match from calendar</button></p>`;
+ return h}
+function pickM(k,id){const p=PRESETS[k];if(!p)return;const c=S.cal.find(x=>x.id===id);$('n_var').value=p.variable;$('n_a').value=p.a;$('n_b').value=p.b;$('n_name').value=k==='custom'?'':p.name+(c&&c.region?' · '+c.region:'')}
+function newExpM(id){
+ const c=S.cal.find(x=>x.id===id),p=PRESETS[v('n_type')]||{},variable=v('n_var').trim()||p.variable||'Custom';
+ const e={id:uid(),name:v('n_name').trim()||`${variable}${c.region?' · '+c.region:''} · ${c.home}${c.away?' vs '+c.away:''}`,variable,region:c.region||'',aDesc:v('n_a').trim()||'Version A',bDesc:v('n_b').trim()||'Version B',hyp:v('n_h'),rules:{...S.rules},matches:[],created:new Date().toISOString().slice(0,10)};
+ S.exps.unshift(e);c.exp=e.id;syncMatch(c);save();ui.ne=false;render();alert('Experiment created and assigned. Use the Results tab once the match has ended.')}
+function assignExp(id){const c=S.cal.find(x=>x.id===id);c.exp=v('cm_exp');syncMatch(c);save();render();alert(c.exp?'Test assigned.':'Test removed from this match.')}
+function cmRes(c,e){
+ if(!e)return `<div class="card"><p>Assign or open an experiment in <b>Test setup</b> first. Results are scored against that experiment’s versions A and B.</p><button class="b" onclick="ui.ct='setup';render()">Go to test setup</button></div>`;
+ const a=c.a||{},b=c.b||{},r=verdict(e);
+ const inp=(i,val)=>`<input id="cm_${i}" type="number" min="0" step="any" value="${val||''}" oninput="cmCalc()" style="width:110px;text-align:right">`;
+ const row=(l,k,f)=>`<tr><td>${l}</td><td>${inp('a'+k,a[f])}</td><td>${inp('b'+k,b[f])}</td><td></td></tr>`;
+ const out=(l,i)=>`<tr><td><b>${l}</b></td><td id="o_a${i}"></td><td id="o_b${i}"></td><td id="o_d${i}" class="mut"></td></tr>`;
+ return `<div class="card ov"><p class="mut" style="margin-top:0">Enter spend, registrations and FTDs. CPR and CPA are calculated for you.</p><table><tr><th></th><th>Version A<div class="mut">${esc(e.aDesc)}</div></th><th>Version B<div class="mut">${esc(e.bDesc)}</div></th><th>B vs A</th></tr>
+ ${row('Spend','S','s')}${row('Registrations','R','r')}${row('FTDs','F','f')}${out('CPR','CPR')}${out('CPA','CPA')}</table>
+ <p id="o_res"></p><p style="margin-bottom:0"><button class="b" onclick="saveRes('${c.id}')">Save results</button></p></div>
+ <div class="card"><b>${esc(e.name)}</b><div>${esc(r.title)}: ${esc(r.detail)}</div><div class="mut">${r.n} decisive matches so far. A match counts when combined registrations reach ${e.rules.minRegs}; it is a draw when the CPR gap is under ${e.rules.draw}%.</div></div>`}
+function cmCalc(){
+ const c=S.cal.find(x=>x.id===ui.cm),e=c&&S.exps.find(x=>x.id===c.exp);if(!e||!$('cm_aS'))return;
+ const g=i=>parseFloat($('cm_'+i).value)||0,A={s:g('aS'),r:g('aR'),f:g('aF')},B={s:g('bS'),r:g('bR'),f:g('bF')},T=(i,x)=>$(i).textContent=x;
+ const ca=cp(A.s,A.r),cb=cp(B.s,B.r),pa=cp(A.s,A.f),pb=cp(B.s,B.f);
+ T('o_aCPR',f2(ca));T('o_bCPR',f2(cb));T('o_dCPR',pct(cb/ca-1));T('o_aCPA',f2(pa));T('o_bCPA',f2(pb));T('o_dCPA',pct(pb/pa-1));
+ const ev=A.s||B.s?evalMatch({a:A,b:B},e.rules):null;
+ T('o_res',!ev?'Enter spend and registrations to see the match result.':ev.st==='invalid'?`This match does not count yet: ${ev.why.toLowerCase()}.`:ev.st==='draw'?`Draw: the CPR gap is under ${e.rules.draw}%.`:`Winner on CPR: version ${ev.st} (${ev.st==='A'?e.aDesc:e.bDesc}). The other version’s CPR is ${isFinite(ev.gap)?(ev.gap*100).toFixed(0)+'% higher':'undefined, it had no registrations'}.`)}
+function saveRes(id){const c=S.cal.find(x=>x.id===id),g=i=>num('cm_'+i);
+ const A={s:g('aS'),r:g('aR'),f:g('aF')},B={s:g('bS'),r:g('bR'),f:g('bF')};
+ if(A.s||B.s){c.a=A;c.b=B}else{c.a=c.b=null}
+ syncMatch(c);save();render();alert('Results saved. The experiment tally is updated.')}
+function vTeam(){
+ const T={};let ts=0,tr=0;
+ S.cal.filter(inReg).forEach(c=>{
+  if(!hasRes(c))return;
+  const e=S.exps.find(x=>x.id===c.exp),ev=e?evalMatch({a:c.a,b:c.b},e.rules):null;
+  ts+=c.a.s+c.b.s;tr+=c.a.r+c.b.r;
+  [c.home,c.away].filter(Boolean).forEach(t=>{
+   const o=T[t]=T[t]||{k:0,s:0,r:0,f:0,V:{}};
+   o.k++;o.s+=c.a.s+c.b.s;o.r+=c.a.r+c.b.r;o.f+=c.a.f+c.b.f;
+   if(e&&ev.st!=='invalid'){const V=o.V[e.variable]=o.V[e.variable]||{};
+    [['A',e.aDesc],['B',e.bDesc]].forEach(([k,d])=>{const x=V[d]=V[d]||{w:0,d:0,s:0,r:0},z=k==='A'?c.a:c.b;x.s+=z.s;x.r+=z.r;if(ev.st==='draw')x.d++;else if(ev.st===k)x.w++})}})});
+ const avg=cp(ts,tr),rows=Object.entries(T).sort((x,y)=>y[1].k-x[1].k);
+ const best=V=>Object.entries(V).map(([vr,vs])=>{
+  const L=Object.entries(vs).sort((p,q)=>q[1].w-p[1].w||cp(p[1].s,p[1].r)-cp(q[1].s,q[1].r)),n=L.reduce((t,x)=>t+x[1].w,0);
+  const lead=n>0&&(L.length<2||L[0][1].w>L[1][1].w);
+  return `<div style="margin-bottom:4px"><b>${esc(vr)}</b> ${n?`<span class="chip ${lead?'':'d'}">${lead?'Leads':'Level'}</span>`:'<span class="chip n">Draws only</span>'} ${L.map((x,i)=>`<span class="${i&&lead?'mut':''}">${esc(x[0])}: ${x[1].w}W${x[1].d?' '+x[1].d+'D':''}, CPR ${f2(cp(x[1].s,x[1].r))}</span>`).join(' · ')}${n<3?' <span class="mut">(low sample)</span>':''}</div>`}).join('');
+ return `${regionBar()}<p class="sub">Only teams with logged results appear. “Best performing” shows, for each variable tested, which version won more matches involving that team (W = wins, D = draws) and its CPR across those matches. Only valid matches count under each experiment’s rules. Treat small samples as leads to retest, not conclusions. The CPR index compares a team’s cost with the average of all tested matches: below 1.00 is cheaper than average, above 1.00 is more expensive.</p>
+ <div class="card ov">${rows.length?`<table><tr><th>Team</th><th>Tested</th><th>Spend</th><th>Regs</th><th>CPR</th><th>FTDs</th><th>CPA</th><th>CPR index</th><th class="t">Best performing so far</th></tr>
+ ${rows.map(([t,o])=>{const cpr=cp(o.s,o.r),b=best(o.V);return `<tr><td>${esc(t)}</td><td>${o.k}</td><td>${o.s.toFixed(0)}</td><td>${o.r}</td><td>${f2(cpr)}</td><td>${o.f}</td><td>${f2(cp(o.s,o.f))}</td><td>${isFinite(cpr)&&isFinite(avg)?(cpr/avg).toFixed(2):'–'}</td><td class="t" style="white-space:normal;min-width:320px">${b||'<span class="mut">Results logged, but not in a test yet</span>'}</td></tr>`}).join('')}</table>`:'<div class="empty">No tested teams yet. Assign a test to a match and log its results to see the team appear here.</div>'}</div>
+ <p class="mut">Average CPR across tested matches: ${f2(avg)}.</p>`}
+/* ---------- historical data ---------- */
+const HCOL={region:['region','market','country'],date:['date','day','start date','month'],name:['name','ad','ad name','creative','creative name'],offer:['offer','promotion','promo'],game:['game','slot'],concept:['concept','theme'],format:['format','type','creative type','video/static','asset type'],approach:['approach','template','creative approach','ad type','angle'],home:['home','home team','team','team 1','team a'],away:['away','opponent','opponent team','away team','team 2','team b'],league:['league','competition','tournament'],spend:['spend','cost','amount spent'],regs:['regs','registrations','registration','reg'],ftds:['ftds','ftd','first time deposits','acquisitions'],vertical:['vertical','product']};
+const HSKIP=['cpr','cpa','cost per registration','cost per acquisition','cost per ftd','cost per reg'];
+const hMap=h=>{const k=String(h).trim().toLowerCase();for(const f in HCOL)if(HCOL[f].includes(k))return f;return HSKIP.includes(k)?'_skip':null};
+const hn=x=>typeof x==='number'?x:parseFloat(String(x).replace(/[^0-9.\-]/g,''))||0;
+const nf=x=>{const t=String(x||'').toLowerCase();return /vid/.test(t)?'Video':/stat|image|banner|img|jpg|png/.test(t)?'Static':String(x||'').trim()};
+function hRows(J,vert,reg){const out=[];let missing=0;
+ J.forEach(r=>{const o={id:uid(),vertical:'',region:'',date:'',name:'',offer:'',game:'',concept:'',format:'',approach:'',home:'',away:'',league:'',spend:0,regs:0,ftds:0,custom:{}};
+  Object.entries(r).forEach(([h,val])=>{const f=hMap(h),t=String(val==null?'':val).trim();
+   if(f==='_skip')return;
+   if(f==='spend'||f==='regs'||f==='ftds')o[f]=hn(val);
+   else if(f==='date')o.date=typeof val==='number'?new Date(Math.round((val-25569)*864e5)).toISOString().slice(0,10):isoD(t);
+   else if(f)o[f]=t;
+   else if(t!==''&&String(h).trim()&&!/^__empty/i.test(String(h)))o.custom[String(h).trim()]=t});
+  if(!o.spend&&!o.regs&&!o.ftds)return;
+  o.vertical=(o.vertical||vert).toLowerCase().startsWith('s')?'sports':'casino';o.format=nf(o.format);
+  let rg=o.region||reg;if(CODES[rg.toUpperCase()])rg=CODES[rg.toUpperCase()];
+  if(!rg){missing++;return}o.region=rg;out.push(o)});
+ return{rows:out,missing}}
+function addHist(rows,up){const key=h=>[h.vertical,h.region,h.date,h.name,h.offer,h.game,h.concept,h.format,h.approach,h.home,h.away,h.spend,h.regs,h.ftds,JSON.stringify(h.custom)].join('|');
+ const have=new Set(S.hist.map(key));let n=0,d=0;rows.forEach(h=>{const k=key(h);if(have.has(k)){d++;return}have.add(k);h.up=up;S.hist.push(h);n++});return[n,d]}
+function hDone(tot,dup,miss,fail){save();ui.hv=v('h_vert')||ui.hv;render();alert(`Imported ${tot} historical ads${dup?`, ${dup} duplicates skipped`:''}${miss?`, ${miss} rows skipped because no region was found (pick a region in the dropdown)`:''}${fail.length?'. Could not read: '+fail.join(', '):''}.`)}
+async function histFiles(inp){
+ if(typeof XLSX==='undefined'){alert('The spreadsheet reader did not load. Check your connection and reload the page.');return}
+ const vert=v('h_vert'),reg=v('h_reg');let tot=0,dup=0,miss=0;const fail=[];
+ for(const f of inp.files){try{const csv=/\.(csv|txt)$/i.test(f.name),wb=csv?XLSX.read(await f.text(),{type:'string',raw:true}):XLSX.read(await f.arrayBuffer(),{type:'array'});
+  const r=hRows(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''}),vert,reg),a=addHist(r.rows,f.name);tot+=a[0];dup+=a[1];miss+=r.missing}catch(e){fail.push(f.name)}}
+ hDone(tot,dup,miss,fail)}
+function histPaste(){
+ if(typeof XLSX==='undefined'){alert('The spreadsheet reader did not load.');return}
+ try{const wb=XLSX.read(v('h_csv'),{type:'string',raw:true}),r=hRows(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''}),v('h_vert'),v('h_reg')),a=addHist(r.rows,'pasted rows');hDone(a[0],a[1],r.missing,[])}catch(e){alert('Those rows could not be read. Include a header row.')}}
+const HD={casino:[['offer','Offer'],['game','Game'],['concept','Concept'],['format','Format']],sports:[['approach','Approach'],['offer','Offer'],['format','Format'],['team','Team (home or opponent)'],['league','League']]};
+const hVals=(h,g)=>g==='team'?[h.home,h.away].filter(Boolean):g.startsWith('c:')?[(h.custom||{})[g.slice(2)]].filter(Boolean):[h[g]].filter(Boolean);
+function delUp(i){const u=[...new Set(S.hist.map(h=>h.up))][i];S.hist=S.hist.filter(h=>h.up!==u);save();render()}
+function addHistOne(){
+ const vt=ui.hv||'casino',c={};v('hm_cust').split(/[,;\n]/).forEach(x=>{const i=x.search(/[=:]/);if(i>0){const k=x.slice(0,i).trim(),val=x.slice(i+1).trim();if(k&&val)c[k]=val}});
+ if(!num('hm_s')&&!num('hm_r'))return alert('Add at least spend or registrations.');
+ const o={id:uid(),up:'manual entry',vertical:vt,region:v('hm_reg'),date:v('hm_date'),name:v('hm_name'),offer:v('hm_off'),format:v('hm_fmt'),spend:num('hm_s'),regs:num('hm_r'),ftds:num('hm_f'),custom:c,game:'',concept:'',approach:'',home:'',away:'',league:''};
+ if(vt==='casino'){o.game=v('hm_game');o.concept=v('hm_con')}else{o.home=v('hm_home');o.away=v('hm_away');o.approach=v('hm_app');o.league=v('hm_lg')}
+ S.hist.push(o);save();ui.hadd=false;render();alert('Historical ad added.')}
+function vHist(){
+ const vt=ui.hv||'casino',rg=ui.hr||'all',F=ui.hf=ui.hf||{},q=(F.q||'').toLowerCase(),H=S.hist||[];
+ const vbase=H.filter(h=>h.vertical===vt),base=vbase.filter(h=>rg==='all'||h.region===rg),dims=HD[vt];
+ const uniq=g=>[...new Set(base.flatMap(h=>hVals(h,g)))].sort((a,b)=>a.localeCompare(b));
+ const list=base.filter(h=>dims.every(([g])=>!F[g]||hVals(h,g).includes(F[g]))&&(!q||(Object.values(h).filter(x=>typeof x==='string').join(' ')+' '+Object.entries(h.custom||{}).map(e=>e.join(' ')).join(' ')).toLowerCase().includes(q)));
+ const ckeys=[...new Set(base.flatMap(h=>Object.keys(h.custom||{})))].sort(),gopts=[...dims,['region','Region'],...ckeys.map(k=>['c:'+k,k+' (custom)'])],g=gopts.some(o=>o[0]===ui.hg)?ui.hg:'';
+ const tot=list.reduce((t,h)=>({s:t.s+h.spend,r:t.r+h.regs,f:t.f+h.ftds}),{s:0,r:0,f:0}),on=Object.values(F).some(Boolean);
+ const sel=(k,l)=>`<label>${l}<select onchange="ui.hf.${k}=this.value;render()"><option value="">All</option>${uniq(k).map(x=>`<option ${F[k]===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
+ const ups=[...new Set(H.map(h=>h.up))];
+ let tbl='';
+ if(g){const G={};list.forEach(h=>{const vs=hVals(h,g);(vs.length?[...new Set(vs)]:['(not set)']).forEach(x=>{const o=G[x]=G[x]||{n:0,s:0,r:0,f:0};o.n++;o.s+=h.spend;o.r+=h.regs;o.f+=h.ftds})});
+  const key=o=>o.r>0?o.s/o.r:1e12,rows=Object.entries(G).sort((a,b)=>key(a[1])-key(b[1]));
+  tbl=rows.length?`<table><tr><th>${esc((gopts.find(o=>o[0]===g)||[0,''])[1])}</th><th>Ads</th><th>Spend</th><th>Regs</th><th>CPR</th><th>FTDs</th><th>CPA</th><th class="t"></th></tr>${rows.map(([k,o])=>`<tr><td>${esc(k)}</td><td>${o.n}</td><td>${o.s.toFixed(0)}</td><td>${o.r}</td><td>${f2(cp(o.s,o.r))}</td><td>${o.f}</td><td>${f2(cp(o.s,o.f))}</td><td class="t mut">${o.n<3?'Low sample':''}</td></tr>`).join('')}</table><p class="mut" style="margin-bottom:0">Sorted by lowest CPR. Historical ads were not run as controlled tests, so audiences, matches and timing differ between groups: treat gaps as directional.</p>`:''}
+ else{const L=[...list].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,150),cas=vt==='casino';
+  tbl=L.length?`<table><tr><th>Date</th><th class="t">Region</th><th class="t">Ad</th>${cas?'<th class="t">Offer</th><th class="t">Game</th><th class="t">Concept</th>':'<th class="t">Match</th><th class="t">Approach</th><th class="t">League</th><th class="t">Offer</th>'}<th class="t">Format</th><th>Spend</th><th>Regs</th><th>CPR</th><th>FTDs</th><th>CPA</th><th class="t">Custom</th><th></th></tr>
+  ${L.map(h=>`<tr><td>${esc(h.date)}</td><td class="t">${esc(h.region)}</td><td class="t">${esc(h.name)}</td>${cas?`<td class="t">${esc(h.offer)}</td><td class="t">${esc(h.game)}</td><td class="t">${esc(h.concept)}</td>`:`<td class="t">${esc(h.home)}${h.away?' vs '+esc(h.away):''}</td><td class="t">${esc(h.approach)}</td><td class="t">${esc(h.league)}</td><td class="t">${esc(h.offer)}</td>`}<td class="t">${h.format?`<span class="chip n">${esc(h.format)}</span>`:''}</td><td>${h.spend}</td><td>${h.regs}</td><td>${f2(cp(h.spend,h.regs))}</td><td>${h.ftds}</td><td>${f2(cp(h.spend,h.ftds))}</td><td class="t mut">${esc(Object.entries(h.custom||{}).map(e=>e[0]+': '+e[1]).join('; '))}</td><td><button class="x" onclick="if(sure('h${h.id}')){S.hist=S.hist.filter(x=>x.id!=='${h.id}');save();render()}">Remove</button></td></tr>`).join('')}</table>${list.length>150?`<p class="mut" style="margin-bottom:0">Showing the 150 most recent of ${list.length}. Use filters or Group by to see all of them.</p>`:''}`:'';}
+ const tpl=vt==='casino'?'Region,Date,Ad name,Offer,Game,Concept,Format,Spend,Registrations,FTDs':'Region,Date,Ad name,Home team,Opponent,Approach,League,Offer,Format,Spend,Registrations,FTDs';
+ const add=ui.hadd?`<div class="card"><h3>Add a historical ad</h3><div class="row"><label>Region<select id="hm_reg">${REG.map(r=>`<option ${r===rg?'selected':''}>${r}</option>`).join('')}</select></label><label>Date<input id="hm_date" type="date"></label><label>Ad name<input id="hm_name"></label><label>Offer<input id="hm_off"></label>
+ ${vt==='casino'?'<label>Game<input id="hm_game"></label><label>Concept<input id="hm_con"></label>':'<label>Home team<input id="hm_home"></label><label>Opponent<input id="hm_away"></label><label>Approach<input id="hm_app" placeholder="Price boost, Team vs team"></label><label>League<input id="hm_lg"></label>'}
+ <label>Format<select id="hm_fmt"><option value="">Not set</option><option>Static</option><option>Video</option></select></label></div>
+ <div class="row" style="margin-top:10px"><label>Spend<input id="hm_s" type="number" min="0" step="any"></label><label>Registrations<input id="hm_r" type="number" min="0"></label><label>FTDs<input id="hm_f" type="number" min="0"></label><label style="flex:3 1 260px">Custom parameters<input id="hm_cust" placeholder="name=value, name=value (e.g. audience=lookalike)"></label></div>
+ <p class="mut">CPR and CPA are calculated automatically.</p><button class="b" onclick="addHistOne()">Add ad</button></div>`:'';
+ return `<p class="sub">Past ads, loaded outside the experiments. They feed the Learnings chat and the grouping tools below, but they are not scored as tests.</p>
+ <div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="seg" style="margin:0">${[['casino','Casino'],['sports','Sports']].map(([k,l])=>`<button class="b g ${vt===k?'on':''}" onclick="ui.hv='${k}';ui.hf={};ui.hg='';render()">${l} (${H.filter(h=>h.vertical===k).length})</button>`).join('')}</div><button class="b" onclick="ui.hadd=!ui.hadd;render()">${ui.hadd?'Cancel':'Add one ad'}</button></div>
+ ${add}
+ <details class="card" ${H.length?'':'open'}><summary>Upload historical ads</summary>
+ <p class="mut">Upload .xlsx or .csv files (first sheet, one ad per row). Columns are recognised by name. CPR and CPA columns are ignored, because they are calculated. <b>Any other column becomes a custom parameter</b>, for example Audience or Placement.</p>
+ <p class="mut">Suggested columns for ${vt==='casino'?'casino':'sports'}: <b>${tpl}</b></p>
+ <div class="row"><label>Upload as<select id="h_vert"><option value="casino" ${vt==='casino'?'selected':''}>Casino</option><option value="sports" ${vt==='sports'?'selected':''}>Sports</option></select></label><label>Region<select id="h_reg"><option value="">Take from the Region column</option>${REG.map(r=>`<option>${r}</option>`).join('')}</select></label></div>
+ <p><label class="b" style="display:inline-block;padding:8px 14px;border-radius:8px;cursor:pointer">Choose files<input type="file" multiple accept=".xlsx,.csv,.txt" style="display:none" onchange="histFiles(this)"></label></p>
+ <details><summary>Paste rows instead</summary><p class="mut">Include the header row.</p><textarea id="h_csv" placeholder="${esc(tpl)}"></textarea><button class="b g" onclick="histPaste()">Import pasted rows</button></details>
+ ${ups.length?`<p class="mut" style="margin:12px 0 4px">Uploads (remove one to undo it):</p>${ups.map((u,i)=>`<div class="mut">${esc(u)}: ${H.filter(h=>h.up===u).length} ads <button class="x" onclick="if(sure('u${i}'))delUp(${i})">Remove</button></div>`).join('')}`:''}</details>
+ <div class="seg"><button class="b g ${rg==='all'?'on':''}" onclick="ui.hr='all';ui.hf={};render()">All regions (${vbase.length})</button>${REG.map(r=>`<button class="b g ${rg===r?'on':''}" onclick="ui.hr='${r}';ui.hf={};render()">${r} (${vbase.filter(h=>h.region===r).length})</button>`).join('')}</div>
+ <div class="card"><div class="row">${dims.map(([k,l])=>sel(k,l)).join('')}<label>Search<input id="hq" value="${esc(F.q||'')}" oninput="ui.hf.q=this.value;const p=this.selectionStart;render();const i=$('hq');i.focus();i.setSelectionRange(p,p)"></label>
+ <label>Group by<select onchange="ui.hg=this.value;render()"><option value="">No grouping (list)</option>${gopts.map(o=>`<option value="${esc(o[0])}" ${g===o[0]?'selected':''}>${esc(o[1])}</option>`).join('')}</select></label>${on||q?`<button class="b g" onclick="ui.hf={};render()">Clear filters</button>`:''}</div>
+ <p class="mut" style="margin-bottom:0">${list.length} of ${base.length} ads · spend ${tot.s.toFixed(0)} · ${tot.r} registrations · CPR ${f2(cp(tot.s,tot.r))} · ${tot.f} FTDs · CPA ${f2(cp(tot.s,tot.f))}</p></div>
+ <div class="card ov">${tbl||`<div class="empty">${H.length?'No ads match these filters.':'No historical ads yet. Upload a file or add one ad to get started.'}</div>`}</div>`}
+function histForAI(cap){
+ const H=S.hist||[];if(!H.length)return{};
+ const r2=x=>isFinite(x)?Math.round(x*100)/100:null,cols=['vertical','region','date','name','offer','game','concept','format','approach','home','opponent','league','spend','regs','ftds','cpr','cpa','custom'];
+ const rows=[...H].sort((a,b)=>b.spend-a.spend).slice(0,cap).map(h=>[h.vertical,h.region,h.date,h.name,h.offer,h.game,h.concept,h.format,h.approach,h.home,h.away,h.league,h.spend,h.regs,h.ftds,r2(cp(h.spend,h.regs)),r2(cp(h.spend,h.ftds)),Object.keys(h.custom||{}).length?h.custom:null]);
+ const sum={};['casino','sports'].forEach(vt=>{const B=H.filter(h=>h.vertical===vt);if(!B.length)return;
+  const ck=[...new Set(B.flatMap(h=>Object.keys(h.custom||{})))].slice(0,8),out={};
+  [...HD[vt].map(d=>d[0]),'region',...ck.map(k=>'c:'+k)].forEach(g=>{const G={};B.forEach(h=>{[...new Set(hVals(h,g))].forEach(x=>{const o=G[x]=G[x]||{ads:0,spend:0,regs:0,ftds:0};o.ads++;o.spend+=h.spend;o.regs+=h.regs;o.ftds+=h.ftds})});
+   const a=Object.entries(G).map(([value,o])=>({value,ads:o.ads,spend:Math.round(o.spend),regs:o.regs,ftds:o.ftds,cpr:r2(cp(o.spend,o.regs)),cpa:r2(cp(o.spend,o.ftds))})).sort((x,y)=>y.spend-x.spend).slice(0,40);if(a.length)out[g.startsWith('c:')?'custom '+g.slice(2):g]=a});
+  sum[vt]={ads:B.length,byDimension:out}});
+ return{historicalAdsNote:'Past ads uploaded outside the experiments. Not controlled tests. Each row follows historicalAdsColumns; "custom" holds extra parameters.',historicalAdsColumns:cols,historicalAdsIncluded:rows.length,historicalAdsTotal:H.length,historicalAds:rows,historicalSummaries:sum}}
+/* ---------- ask your data (AI) ---------- */
+let SMP=null,aiState='pending',chat=[],ctl=null,busy=false;
+const AIERR={not_granted:'Claude access was not allowed for this page, so questions are unavailable. Reload the page to be asked again.',sampling_disabled:'Claude is not available for this account.',rate_limited:'Too many requests, or your Claude usage limit was reached. Try again in a while.',prompt_too_large:'Your data is too large to send in one question. Remove old experiments and try again.',session_expired:'Your session expired. Sign in again and retry.',refused:'Claude declined to answer this. Rephrase the question.',empty_completion:'No answer came back. Try rephrasing the question.'};
+const AIRULES=`You are the analyst inside a creative testing tool for paid social campaigns (sports betting and casino). Answer ONLY from the JSON data below.
+- Match names loosely: "Pirots 5" matches any game, name or concept containing it, ignoring case, spacing and small spelling differences. If nothing matches, say plainly that it has not been tested in this data, and name the closest entries if any.
+- Casino: give the status (Testing, Succeeded, Failed, Not enough data), format (Static or Video), spend, registrations, CPR, FTDs and CPA, and compare CPR and CPA with the region target. Experiments whose format is "not set" cannot be placed under Video or Static: say so when it matters.
+- Sports: give the verdict, wins per version (use the version names), pooled CPR per version and the number of decisive matches. A winner is only confirmed at 8 of 10 or 12 of 15 decisive matches, so call anything smaller a lead, not proof.
+- historicalAds and historicalSummaries are past ads uploaded outside the experiments (casino: offer, game, concept, format; sports: home team, opponent, approach, offer, format). Use them as evidence too, and say whether each finding comes from an experiment or from historical ads. Historical ads were not controlled tests, so audiences, matches and timing differ: call comparisons between them directional.
+- Never invent numbers. If you combine several experiments, compute from the data and show the arithmetic briefly.
+- Lead with the direct answer in the first sentence, then the supporting numbers on short lines. Plain text only, with no markdown symbols such as # or **. Do not add a currency symbol. If a question is outside the data, say so and suggest what to test.`;
+function aiData(){let t='';for(const c of [600,250,100,0]){t=aiDataBase(c);if(t.length<230000)return t}return t}
+function aiDataBase(cap){
+ const r2=x=>isFinite(x)?Math.round(x*100)/100:null,m=z=>({spend:z.s,regs:z.r,ftds:z.f,cpr:r2(cp(z.s,z.r)),cpa:r2(cp(z.s,z.f))});
+ const casino=S.cre.map(c=>{const b=S.bench[c.region]||{};return{name:c.name,region:c.region,game:c.game||null,concept:c.concept||null,offer:c.offer||null,format:c.format||'not set',status:CST[cst(c)],hypothesis:c.hyp||null,spend:c.spend||0,registrations:c.regs||0,cpr:r2(cp(c.spend,c.regs)),ftds:c.ftds||0,cpa:r2(cp(c.spend,c.ftds)),targetCpr:b.cpr,targetCpa:b.cpa,conclusion:c.note||null,created:c.created||null}});
+ const sports=S.exps.map(e=>{const r=verdict(e);return{experiment:e.name,variable:e.variable,region:e.region,versionA:e.aDesc,versionB:e.bDesc,hypothesis:e.hyp||null,verdict:r.title+'. '+r.detail,decisiveMatches:r.n,winsA:r.all.A,winsB:r.all.B,pooledCprA:r2(r.pooled.cprA),pooledCprB:r2(r.pooled.cprB),matches:r.ev.map(x=>({match:x.m.name,date:x.m.date,tags:x.m.tags,A:m(x.m.a),B:m(x.m.b),result:x.e.st==='A'?'A wins':x.e.st==='B'?'B wins':x.e.st==='draw'?'draw':'invalid'}))}});
+ const planned=S.cal.filter(c=>c.exp&&!hasRes(c)).map(c=>{const e=S.exps.find(x=>x.id===c.exp);return{match:c.home+(c.away?' vs '+c.away:''),date:c.date,region:c.region,experiment:e?e.name:null}});
+ return JSON.stringify({today:new Date().toISOString().slice(0,10),benchmarksByRegion:S.bench,casinoExperiments:casino,sportsExperiments:sports,plannedSportsTestsWithoutResults:planned,...histForAI(cap),notes:S.notes.map(n=>n.k+': '+n.t)})}
+function chatDraw(){const box=$('chat');if(!box)return;
+ box.innerHTML=chat.map(m=>`<div class="card" style="white-space:pre-wrap;${m.role==='user'?'background:var(--acs)':''}"><div class="mut">${m.role==='user'?'You':'Claude'}</div>${esc(m.content)}</div>`).join('');box.scrollTop=box.scrollHeight}
+function setBusy(on){const g=$('ai_go'),x=$('ai_stop');if(g)g.disabled=on;if(x)x.style.display=on?'':'none'}
+async function ask(q){
+ q=(q||(($('ai_q')||{}).value)||'').trim();if(!q||busy)return;
+ if(!SMP){alert(aiState==='pending'?'Still connecting to Claude. Try again in a moment.':'Questions are unavailable here.');return}
+ busy=true;if($('ai_q'))$('ai_q').value='';
+ const u={role:'user',content:q},a={role:'assistant',content:'Thinking…'};chat.push(u,a);chatDraw();setBusy(true);
+ let msgs=chat.filter(m=>m!==a&&!m.err).slice(-9);while(msgs.length&&msgs[0].role!=='user')msgs.shift();
+ msgs=msgs.map((m,i)=>i?{role:m.role,content:m.content}:{role:'user',content:AIRULES+'\n\nDATA:\n'+aiData()+'\n\nQUESTION:\n'+m.content});
+ ctl=new AbortController();
+ try{const r=await SMP(msgs,{cache:false,signal:ctl.signal,onText:({text})=>{a.content=text;chatDraw()}});a.content=r.text}
+ catch(e){a.err=u.err=true;a.content=e.code==='cancelled'?(e.text||'Stopped.'):(e.text?e.text+'\n\n(Interrupted.) ':'')+(AIERR[e.code]||'Something went wrong. Try again.')}
+ finally{busy=false;ctl=null;setBusy(false);chatDraw()}}
+function vLrn(){
+ const g=(S.cre.find(c=>c.game)||{}).game,ex=[g?`Was ${g} tested in video? How did it perform?`:'Which casino experiments failed, and what do they have in common?','Which concepts and offers worked best in casino?','Which offers and formats performed best in historical ads?','What should we test next?'];
+ return `<div class="card"><h3>Ask your test data</h3><p class="mut">Ask in plain language. Answers come only from the experiments, results and benchmarks saved in this tool. Each question uses your own Claude usage.</p>
+ <div id="chat" style="max-height:560px;overflow:auto"></div>
+ ${aiState==='none'?'<p class="mut">The AI assistant is not connected on this site, so questions are turned off. The rest of the tool works normally.</p>':`<div class="row"><label style="flex:1 1 300px"><input id="ai_q" placeholder="e.g. Was Pirots 5 tested in video? How did it perform?" onkeydown="if(event.key==='Enter')ask()"></label><button class="b" id="ai_go" onclick="ask()">Ask</button><button class="b g" id="ai_stop" style="display:none" onclick="ctl&&ctl.abort()">Stop</button></div>
+ <div class="seg" style="margin:10px 0 0">${ex.map(x=>`<button class="b g" onclick="ask(this.textContent)">${esc(x)}</button>`).join('')}</div>`}
+ <p style="margin:8px 0 0"><button class="x" onclick="if(!busy){chat=[];chatDraw()}">Clear conversation</button></p></div>
+ <details class="card"><summary>Playbook (built from results)</summary>${vPlaybook()}</details>`}
+(async()=>{try{SMP=await claude.use('sample')}catch(e){SMP=null}aiState=SMP?'ok':'none';if(ui.tab==='lrn'&&!busy&&!chat.length)render()})();
+render();
+</script></body></html>
